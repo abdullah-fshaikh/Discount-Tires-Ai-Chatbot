@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discount Tire AI Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/128/810/810073.png">
+
+</head>
+
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-logo">
+            <img class="loading-tire" src="https://cdn-icons-png.flaticon.com/128/810/810073.png" alt="Loading">
+            <div class="loading-text">DISCOUNT TIRE AI</div>
+        </div>
+    </div>
+
+    <div class="chat-container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <button class="new-chat-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    New Chat
+                </button>
+                <div class="search-container">
+                    <div class="search-input-wrapper">
+                        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 21L16.514 16.506L21 21ZM19 10.5C19 15.194 15.194 19 10.5 19C5.806 19 2 15.194 2 10.5C2 5.806 5.806 2 10.5 2C15.194 2 19 5.806 19 10.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <input type="text" class="search-input" id="searchInput" placeholder="Search chats...">
+                        <button class="clear-search" id="clearSearch" style="display: none;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar-content">
+                <div class="chat-history" id="chatHistory">
+                    <div class="history-item active" data-title="Honda Civic Tires" data-keywords="honda civic tires michelin goodyear continental">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 15C21 15.5304 20.7893 16.0391 20.4142 16.4142C20.0391 16.7893 19.5304 17 19 17H7L3 21V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Honda Civic Tires</span>
+                    </div>
+                    <div class="history-item" data-title="Tire Maintenance Tips" data-keywords="maintenance tips rotation balancing pressure">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 15C21 15.5304 20.7893 16.0391 20.4142 16.4142C20.0391 16.7893 19.5304 17 19 17H7L3 21V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Tire Maintenance Tips</span>
+                    </div>
+                    <div class="history-item" data-title="Wheel Selection" data-keywords="wheels rims alloy steel chrome">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 15C21 15.5304 20.7893 16.0391 20.4142 16.4142C20.0391 16.7893 19.5304 17 19 17H7L3 21V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Wheel Selection</span>
+                    </div>
+                    <div class="history-item" data-title="Toyota Camry Tires" data-keywords="toyota camry tires bridgestone">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 15C21 15.5304 20.7893 16.0391 20.4142 16.4142C20.0391 16.7893 19.5304 17 19 17H7L3 21V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Toyota Camry Tires</span>
+                    </div>
+                    <div class="history-item" data-title="Tire Pressure Guide" data-keywords="pressure psi inflation monitoring">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 15C21 15.5304 20.7893 16.0391 20.4142 16.4142C20.0391 16.7893 19.5304 17 19 17H7L3 21V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Tire Pressure Guide</span>
+                    </div>
+                    <div class="history-item" data-title="All Season Tires" data-keywords="all season weather performance">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 15C21 15.5304 20.7893 16.0391 20.4142 16.4142C20.0391 16.7893 19.5304 17 19 17H7L3 21V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>All Season Tires</span>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar-footer">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 12H21M3 6H21M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+                <!-- Main Chat Area -->
+        <div class="main-chat-area">
+            <!-- Header -->
+            <header class="chat-header">
+                <div class="logo slide-in-left">
+                    <div class="tire-icon">
+                        <img class="tire-icon-img" src="https://cdn-icons-png.flaticon.com/128/810/810073.png" alt="">
+                    </div>
+                    <div class="logo">
+                        <img class="logo-img"
+                            src="https://cdn.discounttire.com/sys-master/images/hc5/h31/8808331083806/DT_logo.svg" alt="">
+                    </div>
+                </div>
+                <div class="header-controls">
+                    <div class="chat-search-container">
+                        <div class="chat-search-wrapper">
+                            <svg class="chat-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M21 21L16.514 16.506L21 21ZM19 10.5C19 15.194 15.194 19 10.5 19C5.806 19 2 15.194 2 10.5C2 5.806 5.806 2 10.5 2C15.194 2 19 5.806 19 10.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <input type="text" class="chat-search-input" id="chatSearchInput" placeholder="Search in chat...">
+                            <button class="chat-clear-search" id="chatClearSearch" style="display: none;">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="search-results" id="searchResults" style="display: none;">
+                            <span class="result-count" id="resultCount">0 results</span>
+                            <div class="result-navigation">
+                                <button class="nav-btn" id="prevResult" disabled>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
+                                <button class="nav-btn" id="nextResult" disabled>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <h1 class="fade-in fade-in-delay-1">AI Assistant</h1>
+                </div>
+            </header>
+
+        <!-- Chat Messages -->
+        <div class="chat-messages fade-in fade-in-delay-2" id="chatMessages">
+            <!-- Welcome Message -->
+            <div class="message ai-message bounce-in">
+                <div class="message-avatar">
+                    <div class="ai-avatar">
+                        <img class="tire-icon-small-img" src="https://cdn-icons-png.flaticon.com/128/810/810073.png"
+                            alt="Tire Icon">
+                    </div>
+                </div>
+                <div class="message-content">
+                    <div class="message-text">
+                        <p>Hello! I'm your Discount Tire AI assistant. I'm here to help you with:</p>
+                        <ul>
+                            <li>Finding the right tires for your vehicle</li>
+                            <li>Scheduling tire services and appointments</li>
+                            <li>Getting information about our current deals and promotions</li>
+                            <li>Answering questions about tire maintenance</li>
+                            <li>Helping with wheel and accessory selection</li>
+                        </ul>
+                        <p>How can I assist you today?</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sample User Message -->
+            <div class="message user-message fade-in fade-in-delay-1">
+                <div class="message-content">
+                    <div class="message-text">
+                        <p>I need new tires for my 2020 Honda Civic. What do you recommend?</p>
+                    </div>
+                </div>
+                <div class="message-avatar">
+                    <div class="user-avatar">U</div>
+                </div>
+            </div>
+
+            <!-- Sample AI Response -->
+            <div class="message ai-message fade-in fade-in-delay-2">
+                <div class="message-avatar">
+                    <div class="ai-avatar">
+                        <img class="tire-icon-small-img" src="https://cdn-icons-png.flaticon.com/128/810/810073.png"
+                            alt="Tire Icon">
+                    </div>
+                </div>
+                <div class="message-content">
+                    <div class="message-text">
+                        <p>Great choice! For your 2020 Honda Civic, I recommend considering these popular options:</p>
+                        <div class="tire-recommendations">
+                            <div class="tire-option">
+                                <h4>Goodyear Assurance WeatherReady</h4>
+                                <p>All-season performance with excellent wet weather handling</p>
+                                <span class="price">Starting at $89/tire</span>
+                            </div>
+                            <div class="tire-option">
+                                <h4>Michelin Defender T+H</h4>
+                                <p>Long-lasting tread life with great fuel efficiency</p>
+                                <span class="price">Starting at $95/tire</span>
+                            </div>
+                            <div class="tire-option">
+                                <h4>Continental PureContact LS</h4>
+                                <p>Smooth, quiet ride with excellent handling</p>
+                                <span class="price">Starting at $92/tire</span>
+                            </div>
+                        </div>
+                        <p>Would you like me to help you schedule an appointment to get these installed, or do you have
+                            any questions about these options?</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="chat-input-container fade-in fade-in-delay-3">
+            <div class="input-wrapper">
+                <textarea id="messageInput" placeholder="Message Discount Tire AI..." rows="1"
+                    class="message-input"></textarea>
+                <button class="send-button" id="sendButton">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="input-footer">
+                <p>Discount Tire AI can make mistakes. Consider checking important information.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Loading animation
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                const loadingOverlay = document.getElementById('loadingOverlay');
+                loadingOverlay.style.opacity = '0';
+                setTimeout(() => {
+                    loadingOverlay.style.display = 'none';
+                }, 500);
+            }, 2000); // Show loading for 2 seconds
+        });
+
+        // Sidebar toggle functionality
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('sidebar');
+        const mainChatArea = document.querySelector('.main-chat-area');
+
+        sidebarToggle.addEventListener('click', function() {
+            sidebar.classList.toggle('collapsed');
+            mainChatArea.classList.toggle('expanded');
+        });
+
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const clearSearch = document.getElementById('clearSearch');
+        const chatHistory = document.getElementById('chatHistory');
+        const historyItems = document.querySelectorAll('.history-item');
+
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase().trim();
+            
+            if (searchTerm === '') {
+                // Show all items when search is empty
+                historyItems.forEach(item => {
+                    item.style.display = 'flex';
+                });
+                clearSearch.style.display = 'none';
+                return;
+            }
+
+            // Show clear button when there's text
+            clearSearch.style.display = 'block';
+
+            // Filter items based on search term
+            historyItems.forEach(item => {
+                const title = item.getAttribute('data-title').toLowerCase();
+                const keywords = item.getAttribute('data-keywords').toLowerCase();
+                const text = item.querySelector('span').textContent.toLowerCase();
+                
+                const matches = title.includes(searchTerm) || 
+                              keywords.includes(searchTerm) || 
+                              text.includes(searchTerm);
+                
+                item.style.display = matches ? 'flex' : 'none';
+            });
+        });
+
+        clearSearch.addEventListener('click', function() {
+            searchInput.value = '';
+            historyItems.forEach(item => {
+                item.style.display = 'flex';
+            });
+            this.style.display = 'none';
+            searchInput.focus();
+        });
+
+        // Handle history item clicks
+        historyItems.forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove active class from all items
+                historyItems.forEach(i => i.classList.remove('active'));
+                // Add active class to clicked item
+                this.classList.add('active');
+            });
+        });
+
+        // Chat search functionality
+        const chatSearchInput = document.getElementById('chatSearchInput');
+        const chatClearSearch = document.getElementById('chatClearSearch');
+        const searchResults = document.getElementById('searchResults');
+        const resultCount = document.getElementById('resultCount');
+        const prevResult = document.getElementById('prevResult');
+        const nextResult = document.getElementById('nextResult');
+
+        let searchMatches = [];
+        let currentMatchIndex = -1;
+
+        function highlightText(text, searchTerm) {
+            if (!searchTerm) return text;
+            const regex = new RegExp(`(${searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+            return text.replace(regex, '<span class="highlight">$1</span>');
+        }
+
+        function clearHighlights() {
+            const highlights = document.querySelectorAll('.highlight');
+            highlights.forEach(highlight => {
+                const parent = highlight.parentNode;
+                parent.replaceChild(document.createTextNode(highlight.textContent), highlight);
+                parent.normalize();
+            });
+        }
+
+        function findMatches(searchTerm) {
+            searchMatches = [];
+            const messages = document.querySelectorAll('.message-text');
+            
+            messages.forEach((message, messageIndex) => {
+                const text = message.textContent;
+                const regex = new RegExp(searchTerm, 'gi');
+                let match;
+                
+                while ((match = regex.exec(text)) !== null) {
+                    searchMatches.push({
+                        messageIndex,
+                        start: match.index,
+                        end: match.index + match[0].length,
+                        text: match[0]
+                    });
+                }
+            });
+            
+            return searchMatches.length;
+        }
+
+        function filterMessages(searchTerm) {
+            const messages = document.querySelectorAll('.message');
+            
+            if (!searchTerm) {
+                // Show all messages when search is empty
+                messages.forEach(message => {
+                    message.style.display = 'flex';
+                });
+                searchMatches = [];
+                currentMatchIndex = -1;
+                updateSearchUI();
+                return;
+            }
+
+            searchMatches = [];
+            let matchIndex = 0;
+
+            messages.forEach((message, messageIndex) => {
+                const messageText = message.querySelector('.message-text');
+                const text = messageText.textContent.toLowerCase();
+                const searchLower = searchTerm.toLowerCase();
+                
+                if (text.includes(searchLower)) {
+                    message.style.display = 'flex';
+                    searchMatches.push({
+                        messageIndex,
+                        element: message
+                    });
+                    matchIndex++;
+                } else {
+                    message.style.display = 'none';
+                }
+            });
+
+            currentMatchIndex = searchMatches.length > 0 ? 0 : -1;
+            updateSearchUI();
+        }
+
+        function updateSearchUI() {
+            const matchCount = searchMatches.length;
+            
+            if (matchCount === 0) {
+                searchResults.style.display = 'none';
+                prevResult.disabled = true;
+                nextResult.disabled = true;
+                return;
+            }
+
+            searchResults.style.display = 'flex';
+            resultCount.textContent = `${currentMatchIndex + 1} of ${matchCount} results`;
+            
+            prevResult.disabled = currentMatchIndex <= 0;
+            nextResult.disabled = currentMatchIndex >= matchCount - 1;
+            
+            // Highlight current match and scroll to it
+            if (currentMatchIndex >= 0 && searchMatches[currentMatchIndex]) {
+                const match = searchMatches[currentMatchIndex];
+                const message = match.element;
+                
+                // Remove previous highlights
+                document.querySelectorAll('.message').forEach(msg => {
+                    msg.classList.remove('current-match');
+                });
+                
+                // Highlight current match
+                message.classList.add('current-match');
+                message.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'center' 
+                });
+            }
+        }
+
+        chatSearchInput.addEventListener('input', function() {
+            const searchTerm = this.value.trim();
+            
+            if (searchTerm === '') {
+                // Restore normal view when search is empty
+                const messages = document.querySelectorAll('.message');
+                messages.forEach(message => {
+                    message.style.display = 'flex';
+                    message.classList.remove('current-match');
+                });
+                
+                clearHighlights();
+                searchMatches = [];
+                currentMatchIndex = -1;
+                updateSearchUI();
+                chatClearSearch.style.display = 'none';
+                return;
+            }
+
+            chatClearSearch.style.display = 'block';
+            filterMessages(searchTerm);
+        });
+
+        chatClearSearch.addEventListener('click', function() {
+            chatSearchInput.value = '';
+            clearHighlights();
+            searchMatches = [];
+            currentMatchIndex = -1;
+            updateSearchUI();
+            this.style.display = 'none';
+            chatSearchInput.focus();
+            
+            // Show all messages when clearing search
+            const messages = document.querySelectorAll('.message');
+            messages.forEach(message => {
+                message.style.display = 'flex';
+                message.classList.remove('current-match');
+            });
+        });
+
+        prevResult.addEventListener('click', function() {
+            if (currentMatchIndex > 0) {
+                currentMatchIndex--;
+                updateSearchUI();
+            }
+        });
+
+        nextResult.addEventListener('click', function() {
+            if (currentMatchIndex < searchMatches.length - 1) {
+                currentMatchIndex++;
+                updateSearchUI();
+            }
+        });
+
+        // Keyboard shortcuts for search navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey || e.metaKey) {
+                if (e.key === 'f') {
+                    e.preventDefault();
+                    chatSearchInput.focus();
+                }
+            }
+            
+            if (chatSearchInput === document.activeElement && searchMatches.length > 0) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    if (e.shiftKey) {
+                        // Shift+Enter for previous
+                        if (currentMatchIndex > 0) {
+                            currentMatchIndex--;
+                            updateSearchUI();
+                        }
+                    } else {
+                        // Enter for next
+                        if (currentMatchIndex < searchMatches.length - 1) {
+                            currentMatchIndex++;
+                            updateSearchUI();
+                        }
+                    }
+                }
+            }
+        });
+
+        // Simple functionality for demo purposes
+        const messageInput = document.getElementById('messageInput');
+        const sendButton = document.getElementById('sendButton');
+        const chatMessages = document.getElementById('chatMessages');
+
+        // Auto-resize textarea
+        messageInput.addEventListener('input', function () {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 200) + 'px';
+        });
+
+        // Send message functionality (demo only)
+        sendButton.addEventListener('click', function () {
+            const message = messageInput.value.trim();
+            if (message) {
+                addUserMessage(message);
+                messageInput.value = '';
+                messageInput.style.height = 'auto';
+
+                // Simulate AI response
+                setTimeout(() => {
+                    addAIResponse("Thank you for your message! This is a demo interface. In a real implementation, I would process your request and provide helpful information about Discount Tire's products and services.");
+                }, 1000);
+            }
+        });
+
+        // Enter key to send
+        messageInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendButton.click();
+            }
+        });
+
+        function addUserMessage(text) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message user-message';
+            messageDiv.innerHTML = `
+                <div class="message-content">
+                    <div class="message-text">
+                        <p>${text}</p>
+                    </div>
+                </div>
+                <div class="message-avatar">
+                    <div class="user-avatar">U</div>
+                </div>
+            `;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function addAIResponse(text) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message ai-message';
+            messageDiv.innerHTML = `
+                <div class="message-avatar">
+                    <div class="ai-avatar">
+                        <img class="tire-icon-small-img" src="https://cdn-icons-png.flaticon.com/128/810/810073.png" alt="Tire Icon">
+                    </div>
+                </div>
+                <div class="message-content">
+                    <div class="message-text">
+                        <p>${text}</p>
+                    </div>
+                </div>
+            `;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+    </script>
+</body>
+
+</html>
